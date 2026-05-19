@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NZ Address Checker</title>
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="color-scheme" content="dark" />
+</head>
+<body>
+  <!-- Login Page -->
+  <div id="login-page" class="page active">
+    <div class="card">
+      <div class="brand-icon">
+        <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="28" height="28" rx="8" fill="#0a84ff"/>
+          <path d="M14 7a4 4 0 0 1 4 4v1h1.5A1.5 1.5 0 0 1 21 13.5v7A1.5 1.5 0 0 1 19.5 22h-11A1.5 1.5 0 0 1 7 20.5v-7A1.5 1.5 0 0 1 8.5 12H10v-1a4 4 0 0 1 4-4zm0 1.5a2.5 2.5 0 0 0-2.5 2.5v1h5v-1A2.5 2.5 0 0 0 14 8.5zm0 6a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z" fill="white"/>
+        </svg>
+      </div>
+      <h1>NZ Address Checker</h1>
+      <p class="subtitle">Sign in to continue</p>
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" autocomplete="username" placeholder="Enter username" />
+          <span class="error" id="username-error"></span>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" autocomplete="current-password" placeholder="Enter password" />
+          <span class="error" id="password-error"></span>
+        </div>
+        <div class="alert error hidden" id="login-error"></div>
+        <button type="submit" id="login-btn">Sign In</button>
+      </form>
+      <p class="hint">Demo credentials: <strong>admin</strong> / <strong>password123</strong></p>
+    </div>
+  </div>
+
+  <!-- Address Checker Page -->
+  <div id="checker-page" class="page">
+    <div class="card wide">
+      <header class="app-header">
+        <h1>NZ Address Checker</h1>
+        <button id="logout-btn" class="btn-secondary">Sign Out</button>
+      </header>
+      <p class="subtitle">Start typing a New Zealand address to validate it.</p>
+      <div class="field">
+        <label for="address-input">Address</label>
+        <input type="text" id="address-input" placeholder="e.g. 1 Queen Street, Auckland" autocomplete="off" />
+        <span class="error hidden" id="address-error">Please enter an address to search.</span>
+      </div>
+      <div id="results-container" class="results hidden">
+        <p class="results-label">Suggestions</p>
+        <ul id="results-list"></ul>
+      </div>
+      <div class="alert error hidden" id="api-error"></div>
+      <div class="alert info hidden" id="no-results">No matching addresses found.</div>
+      <div id="selected-address" class="selected-address hidden">
+        <p class="results-label">Selected Address</p>
+        <div id="selected-detail"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
